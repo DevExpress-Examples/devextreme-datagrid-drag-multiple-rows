@@ -11,13 +11,20 @@
     dragTemplate="dragTemplate"
   ></dxo-row-dragging>
   <div *dxTemplate="let dragData of 'dragTemplate'" class="drag-container">
-    <div *ngFor="let rowData of dragData.itemData">
-      <tr class="dragged-item">
-        <td *ngFor="let cellValue of rowData | keyvalue : originalOrder">
-          {{ cellValue.value }}
-        </td>
-      </tr>
-    </div>
+    @for (rowData of dragData.itemData; track rowData) {
+      <div>
+        <tr class="dragged-item">
+          @for (
+            cellValue of rowData | keyvalue: originalOrder;
+            track cellValue
+          ) {
+            <td>
+              {{ cellValue.value }}
+            </td>
+          }
+        </tr>
+      </div>
+    }
   </div>
   <dxo-selection mode="multiple"></dxo-selection>
   <dxo-sorting mode="none"></dxo-sorting>

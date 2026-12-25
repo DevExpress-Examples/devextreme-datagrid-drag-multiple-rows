@@ -1,19 +1,16 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
-import { KeyValue, NgFor, KeyValuePipe } from '@angular/common';
-import type {
-  DxDataGridTypes,
-} from 'devextreme-angular/ui/data-grid';
+import { Component, Input } from '@angular/core';
+import { KeyValue, KeyValuePipe } from '@angular/common';
+import { DxDataGridModule } from 'devextreme-angular';
+import type { DxDataGridTypes } from 'devextreme-angular/ui/data-grid';
 import type CustomStore from 'devextreme/data/custom_store';
 import { createStore } from 'devextreme-aspnet-data-nojquery';
 import { Task } from 'src/app/services/grid-data.service';
-import { DxDataGridModule, DxTemplateModule } from 'devextreme-angular';
 import notify from 'devextreme/ui/notify';
 import { getVisibleRowValues } from 'src/app/utils';
 
 @Component({
   selector: 'grid-remote-data',
-  imports: [DxDataGridModule, DxTemplateModule, NgFor, KeyValuePipe],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [DxDataGridModule, KeyValuePipe],
   templateUrl: './data-grid-remote-data.component.html',
 })
 export class DataGridRemoteDataComponent {
