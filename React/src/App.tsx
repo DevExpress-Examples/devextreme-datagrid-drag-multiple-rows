@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import './App.css';
-import 'devextreme/dist/css/dx.material.blue.light.compact.css';
+import 'devextreme/dist/css/dx.fluent-next.blue.light.compact.css';
 import TabPanel, { Item } from 'devextreme-react/tab-panel';
 import Switch from 'devextreme-react/switch';
 import type { ValueChangedEvent } from 'devextreme/ui/switch';
