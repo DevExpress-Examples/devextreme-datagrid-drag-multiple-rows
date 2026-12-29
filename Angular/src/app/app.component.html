@@ -10,19 +10,19 @@
     </div>
   </div>
   <dx-tab-panel [deferRendering]="false">
-    <dxi-item title="Local Data">
+    <dxi-tab-panel-item title="Local Data">
       <div *dxTemplate>
         <grid-local-data
           [shouldClearSelection]="clearSelectionAfterDrop"
         ></grid-local-data>
       </div>
-    </dxi-item>
-    <dxi-item title="Remote Data">
+    </dxi-tab-panel-item>
+    <dxi-tab-panel-item title="Remote Data">
       <div *dxTemplate>
         <grid-remote-data
           [shouldClearSelection]="clearSelectionAfterDrop"
         ></grid-remote-data>
       </div>
-    </dxi-item>
+    </dxi-tab-panel-item>
   </dx-tab-panel>
 </div>

@@ -1,11 +1,11 @@
 <dx-data-grid [dataSource]="customers()" [keyExpr]="keyExpr">
-  <dxo-row-dragging
+  <dxo-data-grid-row-dragging
     [allowReordering]="true"
     [onDragStart]="dragStart"
     [onDragChange]="dragChange"
     [onReorder]="reorder"
     dragTemplate="dragTemplate"
-  ></dxo-row-dragging>
+  ></dxo-data-grid-row-dragging>
   <div *dxTemplate="let dragData of 'dragTemplate'" class="drag-container">
     @for (rowData of dragData.itemData; track rowData) {
       <div>
@@ -22,11 +22,11 @@
       </div>
     }
   </div>
-  <dxo-selection mode="multiple"></dxo-selection>
-  <dxo-sorting mode="none"></dxo-sorting>
-  <dxi-column dataField="ID" [width]="55"></dxi-column>
-  <dxi-column dataField="CompanyName"></dxi-column>
-  <dxi-column dataField="Address"></dxi-column>
-  <dxi-column dataField="City"></dxi-column>
-  <dxi-column dataField="State"></dxi-column>
+  <dxo-data-grid-selection mode="multiple"></dxo-data-grid-selection>
+  <dxo-data-grid-sorting mode="none"></dxo-data-grid-sorting>
+  <dxi-data-grid-column dataField="ID" [width]="55"></dxi-data-grid-column>
+  <dxi-data-grid-column dataField="CompanyName"></dxi-data-grid-column>
+  <dxi-data-grid-column dataField="Address"></dxi-data-grid-column>
+  <dxi-data-grid-column dataField="City"></dxi-data-grid-column>
+  <dxi-data-grid-column dataField="State"></dxi-data-grid-column>
 </dx-data-grid>
