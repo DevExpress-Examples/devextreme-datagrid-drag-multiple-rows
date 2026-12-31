@@ -1,6 +1,7 @@
 @(
 Html.DevExtreme().DataGrid()
-    .DataSource(SampleData.Customers, "ID")
+    .DataSource(new JS("customers"))
+    .KeyExpr("ID")
     .RowDragging(drag => drag
         .AllowReordering(true)
         .OnDragStart("LocalGrid.dragStart")

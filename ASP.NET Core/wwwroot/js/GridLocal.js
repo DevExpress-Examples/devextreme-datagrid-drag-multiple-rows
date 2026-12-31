@@ -12,8 +12,6 @@ const LocalGrid = {
   },
   
   reorder(e) {
-    const store = e.component.getDataSource().store();
-    const customers = store.createQuery().toArray();
     const fullDataToInsert = [];
     e.itemData.forEach((rowData) => {
       const indexToRemove = customers.findIndex((item) => item[LocalGrid.KEY_EXPR] === rowData[LocalGrid.KEY_EXPR]);
@@ -22,8 +20,6 @@ const LocalGrid = {
     });
     const toIndex = LocalGrid.calculateToIndex(customers, e);
     customers.splice(toIndex, 0, ...fullDataToInsert);
-    store.clear();
-    customers.forEach((customer) => store.insert(customer));
     e.component.refresh();
     if (LocalGrid.shouldClearSelection()) {
       e.component.clearSelection();
